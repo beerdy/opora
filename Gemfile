@@ -17,4 +17,5 @@ gem 'turbo-rails'
 gem 'sprockets-rails'
 
 gem 'sassc'
+gem 'bootsnap', require: false
 
