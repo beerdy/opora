@@ -79,38 +79,34 @@ if defined?(Tariff)
   end
 end
 
+
 # 5. Products
 if defined?(Product)
-  puts "🛍️  Seeding Products from JSON..."
+  puts "🛍️  Seeding Products from JSON (Force Update)..."
   
-  # Helper to process a product file
   process_product = ->(file_path) {
     return unless File.exist?(file_path)
     
     data = JSON.parse(File.read(file_path))
-    # Standardize keys (title vs name)
     name = data['title'] || data['name']
     price = data['price']
     desc = data['description']
     images = data['images'] || data['image_urls'] || []
 
-    # Extract model from title (e.g. "KeyLaser K800")
     model = name.split('KeyLaser').last.strip rescue "Model-#{Time.now.to_i}"
 
+    # Always find or initialize to update
     product = Product.find_or_initialize_by(model: model)
     product.name = name
-    product.price_cents = price * 100 # assumming price in json is rubles, we need cents (or verify if model uses cents directly. Usually price_cents is integer cents)
-    # Actually checking the files, price is "500000". If db uses monetization gem, it expects cents usually, or we set price attribute.
-    # Let's assume price_cents column exists. 500000 rubles = 50000000 cents.
-    # WAIT: If the JSON says 500000, that's likely rubles.
-    product.price_cents = price * 100 
-    
+    # Ensure price is integer cents
+    product.price_cents = (price.to_i * 100) 
     product.published = true
-    product.body = desc # ActionText body
+    product.body = desc
     product.save!
     puts "  Saved product: #{name}"
 
-    # Attach images
+    # Re-attach images if missing or to ensure freshness (optional, expensive to re-download)
+    # Strategy: Only attach if none attached.
     if images.any? && !product.images.attached?
       puts "    Attaching images..."
       images.first(5).each do |url|
@@ -121,14 +117,12 @@ if defined?(Product)
           print "."
         rescue => e
           print "x"
-          # Ignore simple connection errors for seeds
         end
       end
       puts ""
     end
   }
 
-  # Process all product_*.json and product_data.json
   Dir.glob(Rails.root.join('product*.json')).sort.each do |file|
     process_product.call(file)
   end
@@ -136,36 +130,43 @@ end
 
 # 6. Reviews
 if defined?(Review)
-  puts "⭐ Seeding Reviews..."
+  puts "⭐ Seeding Reviews (Recreating)..."
   
+  # Clear old reviews to ensure we have exactly what we want
+  Review.destroy_all
+  puts "  Deleted old reviews."
+
   review_images_dir = Rails.root.join('docs', 'images', 'reviews')
   if Dir.exist?(review_images_dir)
-    Dir.glob(review_images_dir.join('*')).each_with_index do |file_path, index|
+    i = 0
+    Dir.glob(review_images_dir.join('*')).each do |file_path|
       next if File.directory?(file_path)
       
       filename = File.basename(file_path)
-      # Create a review for each image
-      author_base = ["Анна", "Елена", "Мария", "Светлана", "Ольга", "Виктория"]
+      
+      # Round-robin authors and texts
+      author_base = ["Анна", "Елена", "Мария", "Светлана", "Ольга", "Виктория", "Татьяна", "Наталья"]
       review_texts = [
         "Прошла обучение в City Lazer 48. Очень довольна! Преподаватели объясняют всё доступно.",
         "Приобрела аппарат KeyLaser. Доставили быстро, всё настроили, обучили. Рекомендую!",
         "Отличный сервис! Мастера - настоящие профессионалы своего дела.",
         "Спасибо за качественное оборудование и поддержку на всех этапах.",
-        "Лучшее обучение в Липецке! Много практики, всё очень понравилось."
+        "Лучшее обучение в Липецке! Много практики, всё очень понравилось.",
+        "Аппарат окупился за 2 месяца. Клиенты довольны результатом!",
+        "Очень подробное обучение, никакой воды. Спасибо преподавателям."
       ]
 
-      review = Review.find_or_initialize_by(sort_order: index + 1)
-      if review.new_record?
-        review.author = author_base[index % author_base.size]
-        review.body = review_texts[index % review_texts.size]
-        review.published = true
-        review.rating = 5
-        
-        # Attach photo
-        review.photo.attach(io: File.open(file_path), filename: filename)
-        review.save!
-        puts "  Created review from #{filename}"
-      end
+      review = Review.new
+      review.sort_order = i + 1
+      review.author = author_base[i % author_base.size]
+      review.body = review_texts[i % review_texts.size]
+      review.published = true
+      review.rating = 5
+      
+      review.photo.attach(io: File.open(file_path), filename: filename)
+      review.save!
+      puts "  Created review ##{i+1}"
+      i += 1
     end
   else
     puts "  ⚠️  No review images found in docs/images/reviews"
