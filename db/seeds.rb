@@ -156,7 +156,6 @@ else
     review.author = author_base[i % author_base.size]
     review.body = review_texts[i % review_texts.size]
     review.published = true
-    review.rating = 5
     
     review.photo.attach(io: File.open(file_path), filename: filename)
     review.save!
