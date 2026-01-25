@@ -79,36 +79,41 @@ end
 puts "🛍️  Seeding Products from JSON..."
 Dir.glob(Rails.root.join('product*.json')).sort.each do |file_path|
   puts "  Processing: #{File.basename(file_path)}"
-  data = JSON.parse(File.read(file_path))
+  parsed_content = JSON.parse(File.read(file_path))
+  
+  # Normalize to array (product_data.json is [{}], others are {})
+  items = parsed_content.is_a?(Array) ? parsed_content : [parsed_content]
 
-  name = data['title'] || data['name']
-  price = data['price']
-  desc = data['description']
-  images = data['images'] || data['image_urls'] || []
+  items.each do |data|
+    name = data['title'] || data['name']
+    price = data['price']
+    desc = data['description']
+    images = data['images'] || data['image_urls'] || []
 
-  model = name.split('KeyLaser').last.strip rescue "Model-#{Time.now.to_i}"
+    model = name.split('KeyLaser').last.strip rescue "Model-#{Time.now.to_i}"
 
-  product = Product.find_or_initialize_by(model: model)
-  product.name = name
-  product.price_cents = (price.to_i * 100) 
-  product.published = true
-  product.description = desc
-  product.save!
-  puts "    Saved product: #{name}"
+    product = Product.find_or_initialize_by(model: model)
+    product.name = name
+    product.price_cents = (price.to_i * 100) 
+    product.published = true
+    product.description = desc
+    product.save!
+    puts "    Saved product: #{name}"
 
-  if images.any? && !product.images.attached?
-    puts "    Downloading images..."
-    images.first(5).each do |url|
-      begin
-        file = URI.open(url)
-        filename = File.basename(URI.parse(url).path)
-        product.images.attach(io: file, filename: filename)
-        print "."
-      rescue => e
-        print "x"
+    if images.any? && !product.images.attached?
+      puts "    Downloading images..."
+      images.first(5).each do |url|
+        begin
+          file = URI.open(url)
+          filename = File.basename(URI.parse(url).path)
+          product.images.attach(io: file, filename: filename)
+          print "."
+        rescue => e
+          print "x"
+        end
       end
+      puts ""
     end
-    puts ""
   end
 end
 
