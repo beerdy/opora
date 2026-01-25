@@ -1,0 +1,133 @@
+<div class="bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumbs -->
+    <nav class="flex mb-8 text-sm font-medium text-slate-500">
+      <%= link_to "Главная", root_path, class: "hover:text-teal-600 transition-colors" %>
+      <span class="mx-2">/</span>
+      <%= link_to "Каталог", products_path, class: "hover:text-teal-600 transition-colors" %>
+      <span class="mx-2">/</span>
+      <span class="text-slate-900"><%= @product.name %></span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+      <!-- Gallery Column -->
+      <div class="space-y-6" 
+           data-controller="product-gallery"
+           data-product-gallery-images-value="<%= @product.images.map { |img| url_for(img) }.to_json %>">
+        
+        <!-- Main Image -->
+        <div class="aspect-w-4 aspect-h-3 bg-slate-100 rounded-2xl overflow-hidden shadow-sm border border-slate-100 group relative cursor-zoom-in"
+             data-action="click->product-gallery#openLightbox">
+          <% if @product.images.attached? %>
+            <%= image_tag @product.images.first, 
+                class: "w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105", 
+                data: { 
+                  product_gallery_target: "main"
+                } %>
+            
+            <!-- Zoom Hint -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-black/5">
+              <div class="bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg text-slate-700">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                </svg>
+              </div>
+            </div>
+          <% else %>
+            <div class="w-full h-full flex items-center justify-center text-slate-400">
+              Нет изображения
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Thumbnails -->
+        <% if @product.images.attached? && @product.images.count > 1 %>
+          <div class="grid grid-cols-5 gap-4">
+            <% @product.images.each_with_index do |image, index| %>
+              <div class="aspect-w-1 aspect-h-1 cursor-pointer group">
+                <%= link_to image, class: "glightbox w-full h-full block", data: { gallery: "product-gallery" } do %>
+                  <%= image_tag image, 
+                      class: "w-full h-full object-cover rounded-lg transition-all duration-200 #{index == 0 ? 'ring-2 ring-teal-500 ring-offset-2' : 'opacity-70 group-hover:opacity-100'}",
+                      data: { 
+                        product_gallery_target: "thumbnail", 
+                        action: "click->product-gallery#select",
+                        index: index,
+                        large_url: url_for(image)
+                      } %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Info Column -->
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+          <%= @product.name %>
+        </h1>
+
+        <div class="flex items-center mb-8">
+          <span class="text-3xl font-bold text-teal-600">
+            <%= number_to_currency(@product.price_cents / 100.0, unit: "₽", strip_insignificant_zeros: true, format: "%n %u") %>
+          </span>
+          <span class="ml-4 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 uppercase tracking-wide">
+            В наличии
+          </span>
+        </div>
+
+        <div class="prose prose-slate prose-lg text-slate-600 mb-10">
+          <%= @product.description %>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="flex flex-col sm:flex-row gap-4 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-slate-900 mb-2">Заинтересовал аппарат?</h3>
+            <p class="text-slate-500 text-sm mb-4">Оставьте заявку на консультацию или напишите нам в мессенджеры для быстрого ответа.</p>
+            <div class="flex flex-col gap-3">
+              <a href="tel:<%= @setting&.phone %>" class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl shadow-sm text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-all duration-200">
+                Позвонить
+              </a>
+                <a href="<%= @setting&.max_link.presence || 'https://max.ru' %>" target="_blank" style="background: linear-gradient(90deg, #2563EB 0%, #9333EA 100%);" class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white shadow-sm hover:opacity-90 transition-all duration-200">
+                  <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.5 5.42 3.85 7.02L5 22l4.89-1.93c.69.19 1.41.29 2.11.29 5.52 0 10-4.03 10-9s-4.48-9-10-9z"/>
+                  </svg>
+                  Max
+                </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "<%= @product.name %>",
+  "image": [
+    <% if @product.images.attached? %>
+      "<%= url_for(@product.images.first) %>"
+    <% else %>
+      "<%= asset_url('logo.png') %>"
+    <% end %>
+   ],
+  "description": "<%= @product.short_description.presence || strip_tags(@product.description.to_s).truncate(160) %>",
+  "sku": "<%= @product.id %>",
+  "brand": {
+    "@type": "Brand",
+    "name": "CITY LAZER 48"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "<%= product_url(@product) %>",
+    "priceCurrency": "RUB",
+    "price": "<%= @product.price_cents / 100.0 %>",
+    "availability": "<%= @product.price_cents.present? ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder' %>",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>

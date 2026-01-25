@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
+  username: <%= ENV.fetch("POSTGRES_USER", "appuser") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "apppassword") %>
+  pool: 5
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("POSTGRES_DB", "vps_beauty") %>_development
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("POSTGRES_DB", "vps_beauty") %>_test
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("POSTGRES_DB", "vps_beauty") %>_production

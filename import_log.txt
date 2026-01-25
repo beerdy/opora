@@ -1,0 +1,132 @@
+Starting import script...
+Importing: Аппарат для лазерной эпиляции KeyLaser K808C+
+  Validating...
+  Product is valid.
+  Saved successfully.
+  Found 11 images to attach.
+  Downloading image 1/11
+  Downloading image 2/11
+  Downloading image 3/11
+  Downloading image 4/11
+  Downloading image 5/11
+  Downloading image 6/11
+  Downloading image 7/11
+  Downloading image 8/11
+  Downloading image 9/11
+  Downloading image 10/11
+  Downloading image 11/11
+  Failed to download https://40.img.avito.st/image/1/1.xWBOrLa3aYluDgU7cM27V_kPaYPwmWrl-A8.pVeZafjlTwxy3Bdu7Kmcc3GurT-27Xf4tpUgi8Kdzas: Net::OpenTimeout
+  Done!
+Importing: Аппарат для лазерной эпиляции KeyLaser K808Pro
+  Validating...
+  Product is valid.
+  Saved successfully.
+  Found 12 images to attach.
+  Downloading image 1/12
+  Downloading image 2/12
+  Downloading image 3/12
+  Downloading image 4/12
+  Downloading image 5/12
+  Failed to download https://40.img.avito.st/image/1/1.new5E7a3MQUZsV2HInbz246wMQ-HJjJpj7A.0xBOpcXN-YR0N0OhU4r_h64mJF5wwGepNsH4VgqgDD4: Net::OpenTimeout
+  Downloading image 6/12
+  Downloading image 7/12
+  Failed to download https://90.img.avito.st/image/1/1.0uSpw7a3fg2JYRKRs6a1280x960gfgcX9n1hH2A.8mZea8yn73xrGXlJtd4SIr3CthXjNBaOVJ5AHsJtSRM: 400 Bad Request
+  Downloading image 8/12
+  Failed to download https://90.img.avito.st/image/1/1.zew5E7a3YQUZsQ2nI3aj246wYQ-HJmJpj7A.hUgLjvVKZ7FNFeiU83bB-I4poBU0NPq4bqXJpAdltEo: Net::OpenTimeout
+  Downloading image 9/12
+  Downloading image 10/12
+  Downloading image 11/12
+  Failed to download https://90.img.avito.st/image/1/1.BappIba3qUNJg8XxaBRn9N2CqUnXFKov34I.zY3Y1mYG2f4zJbEKGdczNXz5Px7Kn2of0v39LHKR4Yw: Net::OpenTimeout
+  Downloading image 12/12
+  Failed to download https://40.img.avito.st/image/1/1.YG3krba3zITED6B8wJcCM1AOzI5amM_oUg4.lk6Vf5nVdlwFMw2deR0yllSH1mPmDBVzaAj4XZkiXOw: Net::OpenTimeout
+  Done!
+Importing: Аппарат для лазерной эпиляции KeyLaser K800
+  Validating...
+  Product is valid.
+  Saved successfully.
+  Found 14 images to attach.
+  Downloading image 1/14
+  Downloading image 2/14
+  Failed to download https://60.img.avito.st/image/1/1.O-HwSra3jQjQ6PvG7TFfv0TplwJOf5RkRuk.4MN_KxUSyaVRMchuRW1WxSxOI0SO4sr7V0881OD6iGY: Net::OpenTimeout
+  Downloading image 3/14
+  Downloading image 4/14
+  Failed to download https://90.img.avito.st/image/1/1.LtPZ67a3gjr5Se7epMJMjW1IgjBn3oFWb0g.eM82lgZSUTmeJjbE7785s7jax5tQMNtAnL0q8c_D5EQ: Net::OpenTimeout
+  Downloading image 5/14
+  Failed to download https://50.img.avito.st/image/1/1.7kb-8La3Qq_eUi5LiIeKGEpTQqVAxUHDSFM.4zElEIwATv5v8GxQaMMzRQsyUpe8K7Tk3i5c85OyPx8: Net::OpenTimeout
+  Downloading image 6/14
+  Failed to download https://90.img.avito.st/image/1/1.rMr-Xra3ACPe_GzDwSXIlEr9AClAawNPSP0.SL5UGRkntEwn8E1x3_OiYTidTOv-UPJ3olqmoGBK_Yg: Net::OpenTimeout
+  Downloading image 7/14
+  Failed to download https://50.img.avito.st/image/1/1.zqPlb7a3YkrFzQ7ulxuq_VHMYkBbWmEmU8w.qAcf6uNU9yw3kRUVBqnlurphD6jj8zYIOBa3rHdYCp8: Net::OpenTimeout
+  Downloading image 8/14
+  Downloading image 9/14
+  Downloading image 10/14
+  Failed to download https://00.img.avito.st/image/1/1.c-HAqra33wjgCLPWwN0Xv3QJ3wJ-n9xkdgk.gb45W1IOJ650-wPWVq49O9RYKY6FgGnLn1AX_EQKEIg: Net::OpenTimeout
+  Downloading image 11/14
+  Downloading image 12/14
+  Downloading image 13/14
+  Downloading image 14/14
+  Done!
+Importing: Аппарат для лазерной эпиляции KeyLaser K17
+  Validating...
+  Product is valid.
+  Saved successfully.
+  Found 11 images to attach.
+  Downloading image 1/11
+  Downloading image 2/11
+  Downloading image 3/11
+  Downloading image 4/11
+  Downloading image 5/11
+  Failed to download https://40.img.avito.st/image/1/1.hZu9Ura1KXKn8_dxuzyTqJfzK3ID-Ydy1_ArcA.9Na4-3I6CK4jYnvEo1GYPoni8aN2haZfwuquKNU6HPE: Net::OpenTimeout
+  Downloading image 6/11
+  Downloading image 7/11
+  Downloading image 8/11
+  Downloading image 9/11
+  Downloading image 10/11
+  Downloading image 11/11
+  Done!
+Importing: Аппарат для лазерной эпиляции KeyLaser K22
+  Validating...
+  Product is valid.
+  Saved successfully.
+  Found 11 images to attach.
+  Downloading image 1/11
+  Downloading image 2/11
+  Downloading image 3/11
+  Downloading image 4/11
+  Downloading image 5/11
+  Downloading image 6/11
+  Downloading image 7/11
+  Downloading image 8/11
+  Downloading image 9/11
+  Failed to download https://60.img.avito.st/image/1/1.ovLCILa3DhvigmLn3UbArHaDDhF8FQ13dIM.1KquZoVG_rOSmEwEV-9XrHco30vdnBVYjd7P8pCdlLA: Net::OpenTimeout
+  Downloading image 10/11
+  Failed to download https://50.img.avito.st/image/1/1.53vVsba3S5L1Eydks9eFJWESS5hrhEj-YxI.fpNVLy2g8F7iSYa7lOgzowDan0nK3AxaQTzE2FgbKlo: Net::OpenTimeout
+  Downloading image 11/11
+  Done!
+Importing: Аппарат для лазерной эпиляции KeyLaser K18
+  Validating...
+  Product is valid.
+  Saved successfully.
+  Found 13 images to attach.
+  Downloading image 1/13
+  Failed to download https://20.img.avito.st/image/1/1.I4KxfLa4lWuH1U1u-0QzpbLdjW0P3Q1jx9iNaQHVh2EH.K_l9V7vul-tf6-DUIMvUqFa5D7EZmCMhZHoz1-HP4Rg?cqp=2.ZtAWcBliEO-rIDywoRLbvOgvvY9mjv1hDIn56E5IETyUvAw5GUfMOi_qESuLhw_2veohq85NkPxqqFXvNipZzKpJkbzMJDEU: Net::OpenTimeout
+  Downloading image 2/13
+  Downloading image 3/13
+  Downloading image 4/13
+  Failed to download https://60.img.avito.st/image/1/1.wJ1ksba3bHREEwDMSpWlw9ASbH7ahG8Y0hI.vVXPx1yNAJz9-82UZIbHEvPIPjT3ffeDofl6JsN6bWI: Net::OpenTimeout
+  Downloading image 5/13
+  Downloading image 6/13
+  Failed to download https://50.img.avito.st/image/1/1.C-K-I7a3pwuegcul_2luvAqApwEAFqRnCIA.8o8qxtjlty0M5ksYqPI6fJdjxgcncmjmXNqWcb6RfhY: Net::OpenTimeout
+  Downloading image 7/13
+  Failed to download https://90.img.avito.st/image/1/1.Jk_-nba3iqbeP-ZSr4JEEUo-iqxAqInKSD4.6-s-CV5-SxqO5kSmOEunHj_CLiKrCgKXNQiWJFni-6I: Net::OpenTimeout
+  Downloading image 8/13
+  Failed to download https://30.img.avito.st/image/1/1.jqL267a3IkvWSU7vtcvr_EJIIkFI3iEnQEg.Bmw4whxFz2amaGBk2HrnPGPA1I8EplPYnmDfi0uMATo?cqp=2.vctJPavBupJqq6Ji-ypRi3LCMPABHYMciJDCt53-yltX3GtvzKcLAZ1V2_xZlsbqIpH6d4-RpgRu2cd9hjljl5uSrcN2PYp7MMI=: Net::OpenTimeout
+  Downloading image 9/13
+  Downloading image 10/13
+  Downloading image 11/13
+  Downloading image 12/13
+  Failed to download https://80.img.avito.st/image/1/1.2EF3Iba1rjDAgPaoQYD8djh9v6jBgnKux4C-qw.PypBszHdoHOJT7YMnbnwwScsSlceHEFTrk_3QGOcj1M: Net::OpenTimeout
+  Downloading image 13/13
+  Failed to download https://50.img.avito.st/image/1/1.DkIiBrazcAyVpwC2NLoGenAgTquUpQ.XNq2oH93wPh_L66ZnmcTn2XwmrrDz3oS8dVSbieoKCY: Net::OpenTimeout
+  Done!
+Import completed.

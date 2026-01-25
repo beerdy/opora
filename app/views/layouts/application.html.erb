@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+  <head>
+    <title><%= @product&.meta_title.presence || @page&.meta_title.presence || @page&.title.presence || "CITY LAZER 48 - Профессиональные аппараты для лазерной эпиляции" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= @product&.meta_description.presence || @product&.short_description.presence || @page&.meta_description.presence || "Профессиональное оборудование для лазерной эпиляции. Обучение, сервис, гарантия." %>">
+    
+    <!-- Open Graph / Facebook / VK -->
+    <meta property="og:type" content="<%= @product ? 'product' : 'website' %>">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:title" content="<%= @product&.meta_title.presence || @product&.name.presence || @page&.meta_title.presence || @page&.title.presence || "CITY LAZER 48" %>">
+    <meta property="og:description" content="<%= @product&.meta_description.presence || @product&.short_description.presence || @page&.meta_description.presence || "Профессиональное оборудование для лазерной эпиляции. Обучение, сервис, гарантия." %>">
+    <% if @product && @product.images.attached? %>
+      <meta property="og:image" content="<%= url_for(@product.images.first) %>">
+    <% elsif @page&.hero_image&.attached? %>
+      <meta property="og:image" content="<%= url_for(@page.hero_image) %>">
+    <% else %>
+      <meta property="og:image" content="<%= asset_url('logo.png') %>">
+    <% end %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <%= favicon_link_tag 'logo.png' %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+    </style>
+  </head>
+
+  <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200" data-controller="mobile-menu">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-24 transition-all duration-300">
+          <div class="flex-shrink-0 flex items-center">
+            <%= link_to root_path, class: "flex items-center gap-4 group" do %>
+              <%= image_tag "logo.png", class: "h-20 w-auto object-contain transform group-hover:scale-105 transition-transform duration-300", alt: "CITY LAZER 48 Logo" %>
+              <div class="hidden lg:block h-12 w-px bg-slate-200 mx-2"></div>
+              <div class="hidden lg:flex flex-col justify-center">
+                 <span class="text-2xl font-bold text-slate-800 tracking-normal leading-none" style="font-family: 'Inter', sans-serif;">CITY LAZER 48</span>
+              </div>
+            <% end %>
+          </div>
+          <nav class="hidden md:flex space-x-10">
+            <%= link_to "Обучение", training_path, class: "text-slate-600 hover:text-teal-600 text-base font-semibold uppercase tracking-wide transition-colors relative group" %>
+            <%= link_to "Аппараты", products_path, class: "text-slate-600 hover:text-teal-600 text-base font-semibold uppercase tracking-wide transition-colors" %>
+            <%= link_to "Отзывы", reviews_path, class: "text-slate-600 hover:text-teal-600 text-base font-semibold uppercase tracking-wide transition-colors" %>
+          </nav>
+          <div class="flex items-center space-x-6">
+             <% if @setting&.phone.present? %>
+                <div class="hidden lg:flex flex-col items-end">
+                  <span class="text-[0.65rem] text-slate-400 uppercase tracking-wider font-semibold">Связаться с нами</span>
+                  <a href="tel:<%= @setting.phone %>" class="text-lg font-bold text-slate-900 hover:text-teal-600 transition-colors tracking-tight">
+                    <%= @setting.phone %>
+                  </a>
+                </div>
+             <% end %>
+             <button type="button"
+                     class="md:hidden text-slate-500 hover:text-slate-700 p-2"
+                     aria-expanded="false"
+                     aria-controls="mobile-menu-panel"
+                     data-mobile-menu-target="toggleButton"
+                     data-action="click->mobile-menu#toggle">
+               <span class="sr-only">Open menu</span>
+               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+               </svg>
+             </button>
+          </div>
+        </div>
+        <div id="mobile-menu-panel"
+             class="md:hidden hidden border-t border-slate-200 bg-white"
+             data-mobile-menu-target="panel"
+             aria-hidden="true">
+          <nav class="py-8 flex flex-col items-center gap-6">
+            <%= link_to "Обучение", training_path,
+                  class: "mobile-nav-link text-lg font-medium",
+                  data: { action: "click->mobile-menu#close" } %>
+            <%= link_to "Аппараты", products_path,
+                  class: "mobile-nav-link text-lg font-medium",
+                  data: { action: "click->mobile-menu#close" } %>
+            <%= link_to "Отзывы", reviews_path,
+                  class: "mobile-nav-link text-lg font-medium",
+                  data: { action: "click->mobile-menu#close" } %>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">CITY LAZER 48</h3>
+            <div class="text-slate-400 space-y-2">
+              <% if @setting %>
+                <% if @setting.phone.present? %><p><a href="tel:<%= @setting.phone %>" class="hover:text-white transition"><%= @setting.phone %></a></p><% end %>
+                <% if @setting.email.present? %><p><a href="mailto:<%= @setting.email %>" class="hover:text-white transition"><%= @setting.email %></a></p><% end %>
+                <% if @setting.address.present? %><p><%= @setting.city %>, <%= @setting.address %></p><% end %>
+              <% end %>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Разделы</h4>
+            <ul class="space-y-2 text-slate-400">
+              <li><%= link_to "Обучение лазерной эпиляции", training_path, class: "hover:text-teal-400 transition" %></li>
+              <li><%= link_to "Каталог аппаратов", products_path, class: "hover:text-teal-400 transition" %></li>
+              <li><%= link_to "Отзывы клиентов", reviews_path, class: "hover:text-teal-400 transition" %></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Реквизиты</h4>
+            <div class="text-slate-400 text-sm space-y-1">
+              <% if @setting %>
+                <% if @setting.inn.present? %><p>ИНН: <%= @setting.inn %></p><% end %>
+                <% if @setting.ogrn.present? %><p>ОГРН: <%= @setting.ogrn %></p><% end %>
+              <% end %>
+              <p class="mt-4"><%= link_to "Политика конфиденциальности", "#", class: "underline hover:text-white" %></p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+          &copy; <%= Time.current.year %> CITY LAZER 48. Все права защищены.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

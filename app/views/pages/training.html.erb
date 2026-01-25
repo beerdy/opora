@@ -1,0 +1,202 @@
+<%# Hero Section (Info - Slate 50) %>
+<section class="relative bg-slate-50 py-20 overflow-hidden">
+  <div class="absolute inset-0 z-0 opacity-10 bg-[url('https://source.unsplash.com/random/1920x1080/?laser,salon')] bg-cover bg-center"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-6">
+      Обучение <span class="bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-cyan-600">лазерной эпиляции</span>
+    </h1>
+    <p class="mt-4 text-xl text-slate-600 max-w-2xl mx-auto">
+      Станьте востребованным мастером и начните зарабатывать в бьюти-сфере. Полный курс теории и практики.
+    </p>
+    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+      <%= link_to "Записаться на курс", "#contact", class: "inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-teal-600 hover:bg-teal-700 md:text-lg shadow-lg hover:shadow-xl transition-all" %>
+      <%= link_to "Смотреть аппараты", products_path, class: "inline-flex items-center justify-center px-8 py-3 border border-slate-300 text-base font-medium rounded-full text-slate-700 bg-white hover:bg-slate-50 md:text-lg shadow-sm transition-all" %>
+    </div>
+  </div>
+</section>
+
+<%# Learning Process (Photo - White) %>
+<section class="py-16 bg-white" data-controller="lightbox">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-slate-900">Обучение на передовом оборудовании</h2>
+      <p class="mt-4 text-xl text-slate-600">Мы учим работать с современными аппаратами для достижения идеальных результатов</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% 
+        learning_images = [
+          "photo_2026-01-20_18-01-40.jpg",
+          "photo_5_2026-01-20_17-58-53.jpg", 
+          "photo_6_2026-01-20_17-58-53.jpg"
+        ] 
+      %>
+      <% learning_images.each do |img| %>
+        <div class="group relative aspect-w-4 aspect-h-3 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+           <%= link_to image_path("learning/#{img}"), class: "glightbox" do %>
+             <%= image_tag "learning/#{img}", class: "w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" %>
+           <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# Audience (Info - Slate 50) %>
+<section class="py-16 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Кому подойдет это обучение</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <% ["Новичкам в бьюти", "Действующим мастерам", "Владельцам студий"].each_with_index do |title, idx| %>
+        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-100">
+          <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl font-bold mb-4"><%= idx + 1 %></div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2"><%= title %></h3>
+          <p class="text-slate-600">Идеальный старт или расширение услуг вашего бизнеса.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# Certificates (Photo - White) %>
+<section class="py-16 bg-white" data-controller="lightbox">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-slate-900">Примеры дипломов и аттестатов</h2>
+      <p class="mt-4 text-xl text-slate-600">Документы, которые вы получите после успешного прохождения курса</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      <% 
+        cert_images = [
+          "photo_5_2026-01-20_18-02-22.jpg",
+          "photo_6_2026-01-20_18-02-22.jpg",
+          "photo_7_2026-01-20_18-02-22.jpg",
+          "photo_8_2026-01-20_18-02-22.jpg",
+          "photo_9_2026-01-20_18-02-22.jpg"
+        ] 
+      %>
+      <% cert_images.each do |img| %>
+        <div class="group relative rounded-xl p-[2px] bg-gradient-to-br from-teal-300 via-cyan-400 to-teal-500 shadow-lg hover:shadow-teal-500/40 hover:scale-[1.02] transition-all duration-300">
+           <div class="bg-white rounded-[10px] p-2 h-full w-full">
+             <%= link_to image_path("certs/#{img}"), class: "glightbox block w-full h-full" do %>
+               <%= image_tag "certs/#{img}", class: "w-full h-auto rounded-lg object-contain opacity-90 group-hover:opacity-100 transition-opacity" %>
+             <% end %>
+           </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# Program (Info - Slate 50) %>
+<section class="py-16 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="lg:text-center mb-12">
+      <h2 class="text-base text-teal-600 font-semibold tracking-wide uppercase">Программа курса</h2>
+      <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        От теории к уверенной практике
+      </p>
+    </div>
+    <div class="space-y-4 max-w-3xl mx-auto">
+      <% ["Введение в лазерную эпиляцию", "Строение кожи и волоса", "Противопоказания и техника безопасности", "Отработка на моделях (Практика)", "Маркетинг: как найти первых клиентов"].each do |item| %>
+        <div class="flex items-start">
+          <svg class="flex-shrink-0 h-6 w-6 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <p class="ml-3 text-lg text-slate-700"><%= item %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# Tariffs (Pricing - White) %>
+<% if @tariffs.any? %>
+  <section id="tariffs" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-slate-900">Тарифы на обучение</h2>
+        <p class="mt-4 text-xl text-slate-600">Выберите подходящий формат обучения</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <% @tariffs.each do |tariff| %>
+          <div class="flex flex-col bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden hover:shadow-xl transition-shadow relative" itemscope itemtype="https://schema.org/Product">
+            <meta itemprop="name" content="<%= tariff.name %>">
+            <meta itemprop="description" content="<%= strip_tags(tariff.description.to_s) %>">
+            
+            <div class="p-8 flex-grow">
+              <h3 class="text-2xl font-bold text-slate-900 mb-4"><%= tariff.name %></h3>
+              <div class="prose prose-sm text-slate-600 mb-6">
+                <%= tariff.description %>
+              </div>
+              
+              <div class="mb-6">
+                <span class="text-4xl font-extrabold text-slate-900" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                  <meta itemprop="priceCurrency" content="RUB">
+                  <meta itemprop="price" content="<%= tariff.price_cents %>">
+                  <meta itemprop="availability" content="https://schema.org/InStock">
+                  <% if tariff.price_cents && tariff.price_cents > 0 %>
+                    <%= number_to_currency(tariff.price_cents, unit: "₽", strip_insignificant_zeros: true, format: "%n %u") %>
+                  <% else %>
+                    По запросу
+                  <% end %>
+                </span>
+              </div>
+              
+              <% if tariff.features.present? %>
+                <ul class="space-y-4 mb-8">
+                  <% tariff.features.split("\n").each do |feature| %>
+                    <% next if feature.blank? %>
+                    <li class="flex items-start">
+                      <svg class="flex-shrink-0 h-6 w-6 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span class="ml-3 text-slate-600"><%= feature %></span>
+                    </li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </div>
+            
+            <div class="p-8 bg-slate-50 border-t border-slate-100">
+              <%= link_to "Выбрать тариф", "#contact", class: "block w-full text-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-teal-600 hover:bg-teal-700 transition-colors" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>
+
+<%# Rich Text Content from Admin %>
+<% if @page&.body&.present? %>
+  <section class="py-16 bg-white prose prose-teal max-w-none px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+    <%= @page.body %>
+  </section>
+<% end %>
+
+<%# Contact %>
+<section id="contact" class="py-20 bg-slate-900 text-white">
+  <div class="max-w-5xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold mb-6">Готовы начать?</h2>
+    <p class="text-slate-300 mb-8 text-lg">Свяжитесь с нами, чтобы получить подробную программу и забронировать место.</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-6">
+        <a href="<%= @setting&.max_link.presence || 'https://max.ru' %>" target="_blank" style="background: linear-gradient(90deg, #2563EB 0%, #9333EA 100%);" class="inline-flex items-center justify-center px-6 py-3 rounded-full font-medium transition text-white shadow-lg hover:shadow-xl hover:opacity-90">
+          <svg class="w-6 h-6 mr-2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.5 5.42 3.85 7.02L5 22l4.89-1.93c.69.19 1.41.29 2.11.29 5.52 0 10-4.03 10-9s-4.48-9-10-9z"/>
+          </svg>
+          Max
+        </a>
+      <% if @setting&.telegram.present? %>
+        <a href="https://t.me/<%= @setting.telegram.delete('@') %>" target="_blank" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-blue-500 hover:bg-blue-600 font-medium transition text-white">
+          Telegram
+        </a>
+      <% end %>
+      <% if @setting&.phone.present? %>
+         <a href="tel:<%= @setting.phone %>" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-slate-700 hover:bg-slate-600 font-medium transition text-white">
+          Позвонить: <%= @setting.phone %>
+        </a>
+      <% end %>
+    </div>
+  </div>
+</section>

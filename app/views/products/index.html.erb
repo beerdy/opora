@@ -1,0 +1,80 @@
+<%# Hero %>
+<section class="bg-white py-12 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-3xl font-bold text-slate-900 sm:text-4xl mb-4">
+      Профессиональные диодные лазеры
+    </h1>
+    <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+      Надежное оборудование для вашего бизнеса с гарантией, обучением и сервисом.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 text-sm font-medium text-slate-500">
+      <span class="flex items-center"><svg class="w-4 h-4 mr-1 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Гарантия 2 года</span>
+      <span class="flex items-center"><svg class="w-4 h-4 mr-1 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Бесплатное обучение</span>
+      <span class="flex items-center"><svg class="w-4 h-4 mr-1 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Доставка по РФ</span>
+    </div>
+  </div>
+</section>
+
+<%# Catalog %>
+<section class="py-16 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% @products.each do |product| %>
+        <article class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden flex flex-col h-full">
+          <%= link_to product_path(product), class: "block h-full flex flex-col group" do %>
+            <div class="h-64 bg-slate-100 relative overflow-hidden">
+              <% if product.images.attached? %>
+                <%= image_tag product.images.first, class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" %>
+              <% else %>
+                <div class="w-full h-full flex items-center justify-center text-slate-400">
+                  <span>Нет фото</span>
+                </div>
+              <% end %>
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="bg-white text-slate-900 px-6 py-2 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                  Подробнее
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col bg-white">
+              <h3 class="text-xl font-bold text-slate-900 mb-1"><%= product.name %></h3>
+              <p class="text-sm text-slate-500 mb-4 font-mono"><%= product.model %></p>
+              <div class="prose prose-sm text-slate-600 mb-6 flex-grow line-clamp-3">
+                <%= product.short_description.presence || product.description.to_plain_text.truncate(100) %>
+              </div>
+              <div class="mt-auto border-t border-slate-100 pt-4 flex items-center justify-between">
+                <div>
+                  <% if product.price_cents.present? && product.price_cents > 0 %>
+                    <span class="text-lg font-bold text-teal-600"><%= number_to_currency(product.price_cents / 100.0, unit: "₽", precision: 0, format: "%n %u") %></span>
+                  <% else %>
+                    <span class="text-sm font-medium text-slate-500">Цена по запросу</span>
+                  <% end %>
+                </div>
+                <span class="text-sm font-medium text-teal-600 group-hover:text-teal-700">Узнать цену &rarr;</span>
+              </div>
+            </div>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# Consultation CTA %>
+<section id="contact" class="bg-white py-16">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold text-slate-900 mb-4">Нужна помощь в выборе?</h2>
+    <p class="text-slate-600 mb-8">Оставьте заявку на бесплатную консультацию. Мы поможем подобрать аппарат под ваш бюджет и задачи.</p>
+    <div class="flex justify-center gap-4">
+      <button class="px-8 py-3 bg-teal-600 text-white font-medium rounded-lg hover:bg-teal-700 transition shadow-lg">
+        Получить консультацию
+      </button>
+        <a href="<%= @setting&.max_link.presence || 'https://max.ru' %>" style="background: linear-gradient(90deg, #2563EB 0%, #9333EA 100%);" class="px-8 py-3 text-white font-medium rounded-lg hover:opacity-90 transition shadow-lg flex items-center">
+          <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.5 5.42 3.85 7.02L5 22l4.89-1.93c.69.19 1.41.29 2.11.29 5.52 0 10-4.03 10-9s-4.48-9-10-9z"/>
+          </svg>
+          Max
+        </a>
+    </div>
+  </div>
+</section>

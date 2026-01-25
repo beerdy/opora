@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .mobile-nav-link {
+    @apply flex items-center justify-center text-center text-slate-700 hover:text-teal-600 font-semibold uppercase tracking-[0.2em] transition-all py-5 border-b border-slate-200 last:border-b-0;
+  }
+}
