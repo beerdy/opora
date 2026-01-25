@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 
+# подхватить secret из файла, если переменная не задана
+if [ -z "${SECRET_KEY_BASE:-}" ] && [ -f /app/.secret_key_base ]; then
+  export SECRET_KEY_BASE="$(tr -d '\r\n' < /app/.secret_key_base)"
+fi
+
 # Удаляем server.pid, если он остался от предыдущего запуска,
 # чтобы избежать ошибок при перезапуске контейнера.
 if [ -f /app/tmp/pids/server.pid ]; then
