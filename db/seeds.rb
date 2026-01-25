@@ -92,7 +92,7 @@ Dir.glob(Rails.root.join('product*.json')).sort.each do |file_path|
   product.name = name
   product.price_cents = (price.to_i * 100) 
   product.published = true
-  product.body = desc
+  product.description = desc
   product.save!
   puts "    Saved product: #{name}"
 
