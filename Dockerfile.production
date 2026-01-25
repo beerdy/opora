@@ -46,10 +46,10 @@ RUN apt-get update -qq && \
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /app /app
 
-# Run and own only the runtime files as a non-root user for security
-RUN useradd rails --create-home --shell /bin/bash && \
-    chown -R rails:rails /app
-USER rails:rails
+# Run successfully as root as requested
+# RUN useradd rails --create-home --shell /bin/bash && \
+#    chown -R rails:rails /app
+# USER rails:rails
 
 # Entrypoint prepares the database.
 ENTRYPOINT ["/app/entrypoint.sh"]
