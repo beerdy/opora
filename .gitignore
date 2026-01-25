@@ -64,3 +64,5 @@ Thumbs.db
 
 .env.production
 .secret_key_base
+
+tmp/
