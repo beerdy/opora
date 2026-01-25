@@ -1,3 +1,4 @@
+#!/bin/bash -e
 
 # Load secret_key_base from file if present
 if [ -f .secret_key_base ]; then
