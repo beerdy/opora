@@ -1,3 +1,5 @@
+require 'babosa'
+
 class Tariff < ApplicationRecord
   before_validation :generate_slug, on: :create
   validates :slug, uniqueness: true, presence: true
