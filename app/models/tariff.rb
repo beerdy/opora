@@ -10,7 +10,7 @@ class Tariff < ApplicationRecord
   default_scope { order(sort_order: :asc) }
 
   def self.ransackable_attributes(auth_object = nil)
-    ["created_at", "description", "features", "id", "name", "price_cents", "sort_order", "updated_at"]
+    ["city", "created_at", "description", "features", "id", "name", "price_cents", "sort_order", "updated_at"]
   end
 
   private
