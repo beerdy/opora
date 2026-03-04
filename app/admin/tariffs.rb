@@ -1,6 +1,6 @@
 ActiveAdmin.register Tariff do
   menu label: "Тарифы обучения", priority: 8
-  permit_params :name, :price_cents, :sort_order, :description, :features
+  permit_params :name, :price_cents, :sort_order, :description, :features, :city
 
   index do
     selectable_column
@@ -9,6 +9,7 @@ ActiveAdmin.register Tariff do
     column :price do |tariff|
       tariff.price.format
     end
+    column :city
     column :sort_order
     column :created_at do |tariff|
       tariff.created_at.strftime("%B %d, %Y %H:%M")
@@ -17,10 +18,12 @@ ActiveAdmin.register Tariff do
   end
 
   filter :name
+  filter :city, as: :select, collection: ['Липецк', 'Воронеж', 'Москва']
   filter :price_cents
 
   form do |f|
     f.inputs do
+      f.input :city, as: :select, collection: ['Липецк', 'Воронеж', 'Москва']
       f.input :name
       f.input :price, hint: "Price in RUB works best"
       f.input :sort_order
@@ -36,6 +39,7 @@ ActiveAdmin.register Tariff do
       row :price do |tariff|
         tariff.price.format
       end
+      row :city
       row :sort_order
       row :description do |tariff|
         tariff.description

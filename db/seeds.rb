@@ -80,12 +80,14 @@ tariffs_data = [
     features: "Очное групповое обучение (3 человека)\nТеоретическая часть\nПрактическая часть: подмышечные впадины, тотальное бикини, руки и ноги полностью\nВыдача именного сертификата\nВыдача свидетельства по профессии «Косметик-эстетист по уходу за телом», с занесением в реестр ФИС ФРДО (Доп. услуга)"
   },
 ]
-tariffs_data.each_with_index do |data, index|
-  slug = data[:name].to_slug.normalize(transliterations: :russian).to_s
-  tariff = Tariff.find_or_initialize_by(slug: slug)
-  tariff.assign_attributes(**data, sort_order: index)
-  tariff.save!
-  puts "  Created/Updated tariff: #{data[:name]}"
+["Липецк", "Воронеж", "Москва"].each do |city|
+  tariffs_data.each_with_index do |data, index|
+    slug = "#{city} #{data[:name]}".to_slug.normalize(transliterations: :russian).to_s
+    tariff = Tariff.find_or_initialize_by(slug: slug)
+    tariff.assign_attributes(**data, city: city, sort_order: index)
+    tariff.save!
+    puts "  Created/Updated tariff: #{data[:name]} (#{city})"
+  end
 end
 
 # 5. Products
@@ -105,29 +107,32 @@ Dir.glob(Rails.root.join('product*.json')).sort.each do |file_path|
 
     model = name.split('KeyLaser').last.strip rescue "Model-#{Time.now.to_i}"
 
-    slug = name.to_slug.normalize(transliterations: :russian).to_s
-    product = Product.find_or_initialize_by(slug: slug)
-    product.model = model
-    product.name = name
-    product.price_cents = (price.to_i * 100) 
-    product.published = true
-    product.description = desc
-    product.save!
-    puts "    Saved product: #{name}"
+    ["Липецк", "Воронеж", "Москва"].each do |city|
+      slug = "#{city} #{name}".to_slug.normalize(transliterations: :russian).to_s
+      product = Product.find_or_initialize_by(slug: slug)
+      product.city = city
+      product.model = model
+      product.name = name
+      product.price_cents = (price.to_i * 100) 
+      product.published = true
+      product.description = desc
+      product.save!
+      puts "    Saved product: #{name} (#{city})"
 
-    if images.any? && !product.images.attached?
-      puts "    Downloading images..."
-      images.first(5).each do |url|
-        begin
-          file = URI.open(url)
-          filename = File.basename(URI.parse(url).path)
-          product.images.attach(io: file, filename: filename)
-          print "."
-        rescue => e
-          print "x"
+      if images.any? && !product.images.attached?
+        puts "    Downloading images for #{name} (#{city})..."
+        images.first(5).each do |url|
+          begin
+            file = URI.open(url)
+            filename = File.basename(URI.parse(url).path)
+            product.images.attach(io: file, filename: filename)
+            print "."
+          rescue => e
+            print "x"
+          end
         end
+        puts ""
       end
-      puts ""
     end
   end
 end

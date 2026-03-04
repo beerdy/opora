@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
   def index
     @page = Page.find_by(slug: 'equipment', published: true)
-    @products = Product.where(published: true).order(:sort_order)
+    @products = Product.where(published: true, city: current_city).order(:sort_order)
   end
 
   def show

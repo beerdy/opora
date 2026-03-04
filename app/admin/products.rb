@@ -1,12 +1,13 @@
 ActiveAdmin.register Product do
   menu label: "Аппараты (Товары)", priority: 6
-  permit_params :name, :model, :price_cents, :short_description, :published, :sort_order, :description, :meta_title, :meta_description, images: []
+  permit_params :name, :model, :price_cents, :short_description, :published, :sort_order, :description, :meta_title, :meta_description, :city, images: []
   
   index do
     selectable_column
     id_column
     column :name
     column :model
+    column :city
     column :price do |product|
       product.price.format
     end
@@ -17,12 +18,14 @@ ActiveAdmin.register Product do
 
   filter :name
   filter :model
+  filter :city, as: :select, collection: ['Липецк', 'Воронеж', 'Москва']
   filter :published
 
   form do |f|
     f.tabs do
       f.tab 'Product Details' do
         f.inputs do
+          f.input :city, as: :select, collection: ['Липецк', 'Воронеж', 'Москва']
           f.input :name
           f.input :model
           f.input :price, hint: "Price in RUB works best"
@@ -85,6 +88,7 @@ ActiveAdmin.register Product do
     attributes_table do
       row :name
       row :model
+      row :city
       row :price do |product|
         product.price.format
       end

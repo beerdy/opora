@@ -1,6 +1,7 @@
 class Product < ApplicationRecord
   before_validation :generate_slug, on: :create
   validates :slug, uniqueness: true, presence: true
+  validates :city, presence: true, inclusion: { in: ['Липецк', 'Воронеж', 'Москва'] }
 
   monetize :price_cents, allow_nil: true
   
@@ -17,8 +18,8 @@ class Product < ApplicationRecord
   private
 
   def generate_slug
-    return if slug.present? || name.blank?
-    self.slug = name.to_slug.normalize(transliterations: :russian).to_s
+    return if slug.present? || name.blank? || city.blank?
+    self.slug = "#{city} #{name}".to_slug.normalize(transliterations: :russian).to_s
   end
 end
 

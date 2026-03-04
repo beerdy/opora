@@ -5,6 +5,7 @@ export default class extends Controller {
 
   connect() {
     this.city = localStorage.getItem("selectedCity") || "Липецк"
+    document.cookie = `selectedCity=${encodeURIComponent(this.city)}; path=/; max-age=31536000`
 
     this.selectorTargets.forEach(target => {
       target.value = this.city
@@ -16,6 +17,7 @@ export default class extends Controller {
   change(event) {
     const newCity = event.target.value
     localStorage.setItem("selectedCity", newCity)
+    document.cookie = `selectedCity=${encodeURIComponent(newCity)}; path=/; max-age=31536000`
     window.location.reload()
   }
 
