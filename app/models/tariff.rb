@@ -17,6 +17,6 @@ class Tariff < ApplicationRecord
 
   def generate_slug
     return if slug.present? || name.blank? || city.blank?
-    self.slug = "#{city} #{name}".to_slug.normalize(transliterations: :russian).to_s
+    self.slug = Babosa::Identifier.new("#{city} #{name}").normalize(transliterations: :russian).to_s
   end
 end
