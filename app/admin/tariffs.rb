@@ -1,11 +1,14 @@
 ActiveAdmin.register Tariff do
+  menu label: "Тарифы обучения", priority: 8
   permit_params :name, :price_cents, :sort_order, :description, :features
 
   index do
     selectable_column
     id_column
     column :name
-    column :price_cents
+    column :price do |tariff|
+      tariff.price.format
+    end
     column :sort_order
     column :created_at do |tariff|
       tariff.created_at.strftime("%B %d, %Y %H:%M")
@@ -19,9 +22,9 @@ ActiveAdmin.register Tariff do
   form do |f|
     f.inputs do
       f.input :name
-      f.input :price_cents, hint: "Price in RUB works best"
+      f.input :price, hint: "Price in RUB works best"
       f.input :sort_order
-      f.rich_text_area :description
+      f.input :description, as: :text, input_html: { rows: 2 }, hint: "Короткий подзаголовок тарифа"
       f.input :features, as: :text, hint: "List features one per line"
     end
     f.actions
@@ -30,7 +33,9 @@ ActiveAdmin.register Tariff do
   show do
     attributes_table do
       row :name
-      row :price_cents
+      row :price do |tariff|
+        tariff.price.format
+      end
       row :sort_order
       row :description do |tariff|
         tariff.description

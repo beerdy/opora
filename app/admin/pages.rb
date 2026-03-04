@@ -1,4 +1,5 @@
 ActiveAdmin.register Page do
+  menu label: "Страницы сайта", priority: 5
   permit_params :slug, :title, :published, :body, :hero_image, :meta_title, :meta_description
 
   index do

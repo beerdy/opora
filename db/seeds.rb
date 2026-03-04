@@ -8,7 +8,7 @@ puts "⚙️  Updating Settings..."
 Setting.instance.update!(
   phone: '+7 (911) 911-00-00',
   whatsapp: '79119110000',
-  telegram: '@citylazer48_admin',
+  vk: 'https://vk.com/citylazer48',
   email: 'info@citylazer48.ru',
   city: 'Липецк',
   address: 'ул. Советская, д. 64',
@@ -26,11 +26,11 @@ end
 # 3. Pages
 puts "📄 Seeding Pages..."
 Page.find_or_create_by!(slug: 'training') do |page|
-  page.title = 'Обучение лазерной эпиляции'
+  page.title = 'Обучение лазерной эпиляции в г. [[город]]'
   page.published = true
-  page.meta_title = 'Обучение лазерной эпиляции в Липецке | CITY LAZER 48'
-  page.meta_description = 'Профессиональное обучение лазерной эпиляции. Теория и практика на современных диодных лазерах. Выдача сертификата.'
-  page.body = '<p>Подробная программа обучения...</p>' 
+  page.meta_title = 'Обучение лазерной эпиляции в [[город]] | CITY LAZER 48'
+  page.meta_description = 'Профессиональное обучение лазерной эпиляции в г. [[город]]. Теория и практика на современных диодных лазерах. Выдача сертификата.'
+  page.body = '<p>Подробная программа обучения в городе [[город]]...</p>' 
 end
 
 Page.find_or_create_by!(slug: 'delivery') do |page|
@@ -42,37 +42,50 @@ end
 
 # 4. Tariffs
 puts "🏷️  Seeding Tariffs..."
-# Clear old tariffs to force update
-Tariff.destroy_all
-tariffs = [
-  { 
-    name: 'Базовый', 
-    price_cents: 1500000, 
-    features: "Теоретический блок\nПрактическая отработка на модели\nВыдача сертификата", 
-    description: 'Идеально для новичков' 
+tariffs_data = [
+  {
+    name: "ОНЛАЙН СТАНДАРТ",
+    description: "Базовая онлайн теория и практика из г. [[город]]",
+    price_cents: 2000000,
+    features: "Теоретическая часть\nПрактическая часть: подмышечные впадины, тотальное бикини, руки и ноги полностью\nВыдача именного сертификата"
   },
-  { 
-    name: 'Продвинутый', 
-    price_cents: 2500000, 
-    features: "Всё из Базового\nМаркетинг и продвижение\nЮридические аспекты", 
-    description: 'Для тех, кто открывает студию' 
+  {
+    name: "ОНЛАЙН VIP",
+    description: "Максимум знаний и бонусов онлайн из г. [[город]]",
+    price_cents: 3000000,
+    features: "Расширенная теоретическая часть\nПрактическая часть: лицо, подмышечные впадины, тотальное бикини, руки и ноги полностью\nВыдача именного сертификата\nВыдача свидетельства по профессии «Косметик-эстетист по уходу за телом», с занесением в реестр ФИС ФРДО\nБОНУС: Маркетинг (как найти новых клиентов) + Методичка по подбору параметров"
   },
-  { 
-    name: 'VIP Наставничество', 
-    price_cents: 5000000, 
-    features: "Личное сопровождение 1 месяц\nПомощь в подборе оборудования\nРазбор кейсов", 
-    description: 'Полное погружение в бизнес' 
-  }
+  {
+    name: "СТАНДАРТ ",
+    description: "Индивидуальный старт в профессии в г. [[город]]",
+    price_cents: 2000000,
+    features: "Очное индивидуальное обучение\nТеоретическая часть\nПрактическая часть: подмышечные впадины, тотальное бикини, голени\nСопровождение преподавателя в течении 3-х месяцев\nВыдача именного сертификата"
+  },
+  {
+    name: "МАСТЕР",
+    description: "Углубленная практика всех зон в г. [[город]]",
+    price_cents: 3000000,
+    features: "Очное индивидуальное обучение\nРасширенная теоретическая часть\nПрактическая часть: лицо, тотальное бикини, руки и ноги полностью, подмышечные впадины, пальцы рук и ног\nСопровождение преподавателя в течение 6-и месяцев\nВыдача именного сертификата\nВыдача свидетельства по профессии «Косметик-эстетист по уходу за телом», с занесением в ФИС ФРДО"
+  },
+  {
+    name: "ПРОФИ",
+    description: "Премиальный интенсив для запуска студии в г. [[город]]",
+    price_cents: 4000000,
+    features: "Двухдневное очное индивидуальное обучение\nРасширенная теоретическая часть\nПрактическая часть женщины: лицо, тотальное бикини, руки и ноги полностью, подмышечные впадины, пальцы рук и ног\nПрактическая часть мужчины: бикини, подмышечные впадины, лицо, грудь или спина (на выбор)\nСопровождение преподавателя в течение 6-и месяцев\nВыдача именного сертификата\nВыдача свидетельства по профессии «Косметик-эстетист по уходу за телом», с занесением в ФИС ФРДО"
+  },
+  {
+    name: "ГРУППОВОЕ ОБУЧЕНИЕ ",
+    description: "Эффективная практика в мини-группе в г. [[город]]",
+    price_cents: 1500000,
+    features: "Очное групповое обучение (3 человека)\nТеоретическая часть\nПрактическая часть: подмышечные впадины, тотальное бикини, руки и ноги полностью\nВыдача именного сертификата\nВыдача свидетельства по профессии «Косметик-эстетист по уходу за телом», с занесением в реестр ФИС ФРДО (Доп. услуга)"
+  },
 ]
-
-tariffs.each do |attrs|
-  Tariff.create!(
-    name: attrs[:name],
-    price_cents: attrs[:price_cents],
-    features: attrs[:features],
-    description: attrs[:description]
-  )
-  puts "  Created tariff: #{attrs[:name]}"
+tariffs_data.each_with_index do |data, index|
+  slug = data[:name].to_slug.normalize(transliterations: :russian).to_s
+  tariff = Tariff.find_or_initialize_by(slug: slug)
+  tariff.assign_attributes(**data, sort_order: index)
+  tariff.save!
+  puts "  Created/Updated tariff: #{data[:name]}"
 end
 
 # 5. Products
@@ -92,7 +105,9 @@ Dir.glob(Rails.root.join('product*.json')).sort.each do |file_path|
 
     model = name.split('KeyLaser').last.strip rescue "Model-#{Time.now.to_i}"
 
-    product = Product.find_or_initialize_by(model: model)
+    slug = name.to_slug.normalize(transliterations: :russian).to_s
+    product = Product.find_or_initialize_by(slug: slug)
+    product.model = model
     product.name = name
     product.price_cents = (price.to_i * 100) 
     product.published = true
@@ -126,9 +141,7 @@ unless Dir.exist?(review_images_dir)
   puts "  ⚠️  DIRECTORY NOT FOUND! Listing parent directory:"
   puts `ls -R #{Rails.root.join('docs')}`
 else
-  # Clear old reviews
-  Review.destroy_all
-  puts "  Deleted old reviews."
+
 
   files = Dir.glob(review_images_dir.join('*')).reject { |f| File.directory?(f) }
   puts "  Found #{files.count} images."
@@ -151,16 +164,65 @@ else
   files.each_with_index do |file_path, i|
     filename = File.basename(file_path)
     
-    review = Review.new
+    author = author_base[i % author_base.size]
+    slug = "#{author}-#{filename}".to_slug.normalize(transliterations: :russian).to_s
+    review = Review.find_or_initialize_by(slug: slug)
     review.sort_order = i + 1
-    review.author = author_base[i % author_base.size]
+    review.author = author
     review.body = review_texts[i % review_texts.size]
     review.published = true
     
-    review.photo.attach(io: File.open(file_path), filename: filename)
+    review.photo.attach(io: File.open(file_path), filename: filename) unless review.photo.attached?
     review.save!
-    puts "  Created review ##{i+1}: #{filename}"
+    puts "  Created/Updated review ##{i+1}: #{filename}"
   end
+end
+
+# 7. Equipment Photos
+puts "📸 Seeding Equipment Photos..."
+equipment_images_dir = Rails.root.join('db', 'seeds', 'equipment_photos')
+
+if Dir.exist?(equipment_images_dir)
+  images = Dir.glob(equipment_images_dir.join('*')).reject { |f| File.directory?(f) }.sort
+  
+  images.each_with_index do |file_path, i|
+    filename = File.basename(file_path)
+    alt_text = "Обучение на лазерном аппарате #{i+1}, Липецк"
+    slug = alt_text.to_slug.normalize(transliterations: :russian).to_s
+    
+    photo = EquipmentPhoto.find_or_initialize_by(slug: slug)
+    photo.alt_text = alt_text
+    photo.published = true
+    photo.sort_order = i + 1
+    
+    photo.image.attach(io: File.open(file_path), filename: filename) unless photo.image.attached?
+    photo.save!
+    puts "  Created/Updated Equipment Photo ##{i+1}: #{filename}"
+  end
+else
+  puts "  ⚠️  Equipment photos directory not found: #{equipment_images_dir}"
+end
+
+# 8. Audience Items
+puts "👥 Seeding Audience Items..."
+
+audience_data = [
+  { title: "Новичкам в бьюти", description: "Идеальный старт или расширение услуг вашего бизнеса в г. [[город]]." },
+  { title: "Действующим мастерам", description: "Идеальный старт в г. [[город]]." },
+  { title: "Владельцам студий", description: "Идеальный старт или расширение услуг вашего бизнеса." }
+]
+
+audience_data.each_with_index do |data, idx|
+  slug = data[:title].to_slug.normalize(transliterations: :russian).to_s
+  item = AudienceItem.find_or_initialize_by(slug: slug)
+  item.assign_attributes(
+    title: data[:title],
+    description: data[:description],
+    sort_order: idx + 1,
+    published: true
+  )
+  item.save!
+  puts "  Created/Updated Audience Item ##{idx + 1}: #{data[:title]}"
 end
 
 puts "✅ Seeding completed!"

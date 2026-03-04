@@ -1,4 +1,5 @@
 ActiveAdmin.register Review do
+  menu label: "Отзывы учеников", priority: 7
   permit_params :author, :body, :published, :sort_order, :photo
 
   remove_filter :photo_attachment

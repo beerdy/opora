@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get 'test_slider/index'
   mount ActionText::Engine => "/actiontext"
   ActiveAdmin.routes(self)
     devise_for :users

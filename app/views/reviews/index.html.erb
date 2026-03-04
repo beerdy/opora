@@ -21,26 +21,18 @@
             
             <div class="bg-white rounded-2xl overflow-hidden h-full flex flex-col relative z-20">
               <% if review.photo.attached? %>
-                <div class="h-80 overflow-hidden bg-gray-50 relative">
-                   <%# Blurred Background Layer %>
-                   <div class="absolute inset-0 z-0">
-                      <%= image_tag review.photo, class: "w-full h-full object-cover blur-2xl scale-125 opacity-40" %>
-                   </div>
-                   
-                   <%# Main Image Layer %>
-                   <div class="relative z-10 w-full h-full flex items-center justify-center p-6">
-                      <%= image_tag review.photo, class: "max-w-full max-h-full object-contain shadow-lg rounded-lg transition-transform duration-500 group-hover:scale-[1.02]" %>
-                   </div>
+                <div class="w-full overflow-hidden relative border-b border-slate-200">
+                  <%= image_tag review.photo, class: "w-full h-auto block group-hover:scale-105 transition-transform duration-500", alt: "Фото отзыва" %>
                 </div>
               <% end %>
               
-              <div class="p-8 flex-grow flex flex-col">
+              <div class="p-6 md:p-8 flex-grow flex flex-col bg-white z-10">
                  <% if review.author.present? %>
                   <div class="flex items-center mb-4">
-                    <div class="font-bold text-xl text-slate-800"><%= review.author %></div>
+                    <h3 class="font-bold text-xl text-slate-800"><%= review.author %></h3>
                   </div>
                 <% end %>
-                <div class="text-slate-600 leading-relaxed whitespace-pre-line flex-grow">
+                <div class="text-slate-600 text-lg leading-relaxed whitespace-pre-line flex-grow">
                   <%= review.body %>
                 </div>
               </div>

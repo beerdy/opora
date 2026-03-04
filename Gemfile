@@ -19,3 +19,8 @@ gem 'sprockets-rails'
 gem 'sassc'
 gem 'bootsnap', require: false
 
+gem 'rails-i18n', '~> 7.0'
+
+gem "money-rails", "~> 3.0"
+
+gem "babosa", "~> 2.0"

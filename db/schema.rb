@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_01_25_122059) do
+ActiveRecord::Schema[7.0].define(version: 2026_03_04_112504) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -64,6 +64,27 @@ ActiveRecord::Schema[7.0].define(version: 2026_01_25_122059) do
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
   end
 
+  create_table "audience_items", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.boolean "published", default: true
+    t.integer "sort_order"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "slug"
+    t.index ["slug"], name: "index_audience_items_on_slug", unique: true
+  end
+
+  create_table "equipment_photos", force: :cascade do |t|
+    t.string "alt_text"
+    t.boolean "published", default: true
+    t.integer "sort_order"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "slug"
+    t.index ["slug"], name: "index_equipment_photos_on_slug", unique: true
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "slug", null: false
     t.string "title"
@@ -86,6 +107,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_01_25_122059) do
     t.datetime "updated_at", null: false
     t.string "meta_title"
     t.text "meta_description"
+    t.string "slug"
+    t.index ["slug"], name: "index_products_on_slug", unique: true
   end
 
   create_table "reviews", force: :cascade do |t|
@@ -95,6 +118,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_01_25_122059) do
     t.integer "sort_order"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "slug"
+    t.index ["slug"], name: "index_reviews_on_slug", unique: true
   end
 
   create_table "settings", force: :cascade do |t|
@@ -120,6 +145,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_01_25_122059) do
     t.text "features"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "slug"
+    t.index ["slug"], name: "index_tariffs_on_slug", unique: true
   end
 
   create_table "users", force: :cascade do |t|

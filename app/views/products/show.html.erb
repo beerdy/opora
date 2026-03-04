@@ -20,9 +20,10 @@
              data-action="click->product-gallery#openLightbox">
           <% if @product.images.attached? %>
             <%= image_tag @product.images.first, 
-                class: "w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105", 
+                class: "w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105 glightbox", 
                 data: { 
-                  product_gallery_target: "main"
+                  product_gallery_target: "main",
+                  type: "image"
                 } %>
             
             <!-- Zoom Hint -->
@@ -45,15 +46,9 @@
           <div class="grid grid-cols-5 gap-4">
             <% @product.images.each_with_index do |image, index| %>
               <div class="aspect-w-1 aspect-h-1 cursor-pointer group">
-                <%= link_to image, class: "glightbox w-full h-full block", data: { gallery: "product-gallery" } do %>
+                <%= link_to image, class: "glightbox w-full h-full block", data: { gallery: "product-gallery", type: "image", action: "click->product-gallery#select", product_gallery_target: "thumbnail", index: index, large_url: url_for(image) } do %>
                   <%= image_tag image, 
-                      class: "w-full h-full object-cover rounded-lg transition-all duration-200 #{index == 0 ? 'ring-2 ring-teal-500 ring-offset-2' : 'opacity-70 group-hover:opacity-100'}",
-                      data: { 
-                        product_gallery_target: "thumbnail", 
-                        action: "click->product-gallery#select",
-                        index: index,
-                        large_url: url_for(image)
-                      } %>
+                      class: "w-full h-full object-cover rounded-lg transition-all duration-200 #{index == 0 ? 'ring-2 ring-teal-500 ring-offset-2' : 'opacity-70 group-hover:opacity-100'}" %>
                 <% end %>
               </div>
             <% end %>
@@ -90,7 +85,7 @@
                 Позвонить
               </a>
                 <a href="<%= @setting&.max_link.presence || 'https://max.ru' %>" target="_blank" style="background: linear-gradient(90deg, #2563EB 0%, #9333EA 100%);" class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white shadow-sm hover:opacity-90 transition-all duration-200">
-                  <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                  <svg class="w-5 h-5 mr-2 shrink-0" width="20" height="20" style="width: 20px; height: 20px; margin-right: 8px;" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.5 5.42 3.85 7.02L5 22l4.89-1.93c.69.19 1.41.29 2.11.29 5.52 0 10-4.03 10-9s-4.48-9-10-9z"/>
                   </svg>
                   Max
@@ -119,7 +114,7 @@
   "sku": "<%= @product.id %>",
   "brand": {
     "@type": "Brand",
-    "name": "CITY LAZER 48"
+    "name": "СИТИЛАЗЕР"
   },
   "offers": {
     "@type": "Offer",

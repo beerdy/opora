@@ -1,4 +1,9 @@
 class Product < ApplicationRecord
+  before_validation :generate_slug, on: :create
+  validates :slug, uniqueness: true, presence: true
+
+  monetize :price_cents, allow_nil: true
+  
   has_rich_text :description
   has_many_attached :images
   def self.ransackable_attributes(auth_object = nil)
@@ -7,6 +12,13 @@ class Product < ApplicationRecord
 
   def self.ransackable_associations(auth_object = nil)
     ["rich_text_description", "images_attachments", "images_blobs"]
+  end
+
+  private
+
+  def generate_slug
+    return if slug.present? || name.blank?
+    self.slug = name.to_slug.normalize(transliterations: :russian).to_s
   end
 end
 

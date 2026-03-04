@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
   <head>
-    <title><%= @product&.meta_title.presence || @page&.meta_title.presence || @page&.title.presence || "CITY LAZER 48 - Профессиональные аппараты для лазерной эпиляции" %></title>
+    <title><%= @product&.meta_title.presence || @page&.meta_title.presence || @page&.title.presence || "СИТИЛАЗЕР - Профессиональные аппараты для лазерной эпиляции" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= @product&.meta_description.presence || @product&.short_description.presence || @page&.meta_description.presence || "Профессиональное оборудование для лазерной эпиляции. Обучение, сервис, гарантия." %>">
     
     <!-- Open Graph / Facebook / VK -->
     <meta property="og:type" content="<%= @product ? 'product' : 'website' %>">
     <meta property="og:url" content="<%= request.original_url %>">
-    <meta property="og:title" content="<%= @product&.meta_title.presence || @product&.name.presence || @page&.meta_title.presence || @page&.title.presence || "CITY LAZER 48" %>">
+    <meta property="og:title" content="<%= @product&.meta_title.presence || @product&.name.presence || @page&.meta_title.presence || @page&.title.presence || "СИТИЛАЗЕР" %>">
     <meta property="og:description" content="<%= @product&.meta_description.presence || @product&.short_description.presence || @page&.meta_description.presence || "Профессиональное оборудование для лазерной эпиляции. Обучение, сервис, гарантия." %>">
     <% if @product && @product.images.attached? %>
       <meta property="og:image" content="<%= url_for(@product.images.first) %>">
@@ -34,24 +34,37 @@
     </style>
   </head>
 
-  <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+  <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen" data-controller="city">
     <!-- Header -->
     <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200" data-controller="mobile-menu">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-24 transition-all duration-300">
           <div class="flex-shrink-0 flex items-center">
             <%= link_to root_path, class: "flex items-center gap-4 group" do %>
-              <%= image_tag "logo.png", class: "h-20 w-auto object-contain transform group-hover:scale-105 transition-transform duration-300", alt: "CITY LAZER 48 Logo" %>
+              <%= image_tag "logo.png", class: "h-20 w-auto object-contain transform group-hover:scale-105 transition-transform duration-300", alt: "СИТИЛАЗЕР Logo" %>
               <div class="hidden lg:block h-12 w-px bg-slate-200 mx-2"></div>
               <div class="hidden lg:flex flex-col justify-center">
-                 <span class="text-2xl font-bold text-slate-800 tracking-normal leading-none" style="font-family: 'Inter', sans-serif;">CITY LAZER 48</span>
+                 <span class="text-2xl font-bold text-slate-800 tracking-normal leading-none" style="font-family: 'Inter', sans-serif;">СИТИЛАЗЕР</span>
               </div>
             <% end %>
           </div>
-          <nav class="hidden md:flex space-x-10">
-            <%= link_to "Обучение", training_path, class: "text-slate-600 hover:text-teal-600 text-base font-semibold uppercase tracking-wide transition-colors relative group" %>
+          <nav class="hidden md:flex items-center space-x-8">
+            <%= link_to "Обучение", training_path, class: "text-slate-600 hover:text-teal-600 text-base font-semibold uppercase tracking-wide transition-colors" %>
             <%= link_to "Аппараты", products_path, class: "text-slate-600 hover:text-teal-600 text-base font-semibold uppercase tracking-wide transition-colors" %>
             <%= link_to "Отзывы", reviews_path, class: "text-slate-600 hover:text-teal-600 text-base font-semibold uppercase tracking-wide transition-colors" %>
+
+            <div class="relative flex items-center bg-slate-100/80 rounded-lg px-2 py-1.5 ml-4 group min-w-[120px]">
+              <svg class="w-4 h-4 text-teal-600 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <select data-city-target="selector" data-action="change->city#change" class="bg-transparent border-none text-sm font-semibold text-slate-700 outline-none focus:ring-0 cursor-pointer appearance-none w-full pr-4">
+                <option value="Липецк">Липецк</option>
+                <option value="Воронеж">Воронеж</option>
+                <option value="Москва">Москва</option>
+              </select>
+              <svg class="w-4 h-4 text-slate-400 absolute right-2 pointer-events-none group-hover:text-teal-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </div>
           </nav>
           <div class="flex items-center space-x-6">
              <% if @setting&.phone.present? %>
@@ -80,6 +93,18 @@
              data-mobile-menu-target="panel"
              aria-hidden="true">
           <nav class="py-8 flex flex-col items-center gap-6">
+            <div class="relative flex items-center bg-slate-50 rounded-xl px-4 py-2 w-48 mb-2">
+              <svg class="w-5 h-5 text-teal-600 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <select data-city-target="selector" data-action="change->city#change" class="bg-transparent border-none text-base font-semibold text-slate-700 outline-none focus:ring-0 cursor-pointer appearance-none w-full pr-4">
+                <option value="Липецк">Липецк</option>
+                <option value="Воронеж">Воронеж</option>
+                <option value="Москва">Москва</option>
+              </select>
+              <svg class="w-5 h-5 text-slate-400 absolute right-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </div>
             <%= link_to "Обучение", training_path,
                   class: "mobile-nav-link text-lg font-medium",
                   data: { action: "click->mobile-menu#close" } %>
@@ -103,7 +128,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 class="text-xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">CITY LAZER 48</h3>
+            <h3 class="text-xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">СИТИЛАЗЕР</h3>
             <div class="text-slate-400 space-y-2">
               <% if @setting %>
                 <% if @setting.phone.present? %><p><a href="tel:<%= @setting.phone %>" class="hover:text-white transition"><%= @setting.phone %></a></p><% end %>
@@ -132,7 +157,7 @@
           </div>
         </div>
         <div class="mt-8 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
-          &copy; <%= Time.current.year %> CITY LAZER 48. Все права защищены.
+          &copy; <%= Time.current.year %> СИТИЛАЗЕР. Все права защищены.
         </div>
       </div>
     </footer>

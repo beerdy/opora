@@ -1,8 +1,10 @@
 class Tariff < ApplicationRecord
-  has_rich_text :description
-  
+  before_validation :generate_slug, on: :create
+  validates :slug, uniqueness: true, presence: true
+
   validates :name, presence: true
   validates :price_cents, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  monetize :price_cents, allow_nil: true
 
   default_scope { order(sort_order: :asc) }
 
@@ -10,7 +12,10 @@ class Tariff < ApplicationRecord
     ["created_at", "description", "features", "id", "name", "price_cents", "sort_order", "updated_at"]
   end
 
-  def self.ransackable_associations(auth_object = nil)
-    ["rich_text_description"]
+  private
+
+  def generate_slug
+    return if slug.present? || name.blank?
+    self.slug = name.to_slug.normalize(transliterations: :russian).to_s
   end
 end

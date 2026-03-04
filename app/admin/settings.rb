@@ -1,5 +1,5 @@
 ActiveAdmin.register Setting do
-  menu label: "Contacts & Settings", priority: 100
+  menu label: "Контакты и Настройки", priority: 100
   permit_params :phone, :whatsapp, :telegram, :vk, :email, :city, :address, :inn, :ogrn, :max_link
 
   actions :all, except: [:new, :destroy, :create]
@@ -15,7 +15,7 @@ ActiveAdmin.register Setting do
       f.input :phone
       f.input :whatsapp, label: "WhatsApp (Number only)"
       f.input :max_link, label: "MAX Profile Link (or Invite Link)"
-      f.input :telegram
+      # telegram removed due to preferring VK everywhere
       f.input :vk
       f.input :email
     end

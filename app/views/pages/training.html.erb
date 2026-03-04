@@ -16,46 +16,45 @@
 </section>
 
 <%# Learning Process (Photo - White) %>
-<section class="py-16 bg-white" data-controller="lightbox">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold text-slate-900">Обучение на передовом оборудовании</h2>
-      <p class="mt-4 text-xl text-slate-600">Мы учим работать с современными аппаратами для достижения идеальных результатов</p>
+<% if @equipment_photos.any? %>
+  <section class="py-16 bg-white" data-controller="lightbox">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-slate-900">Обучение на передовом оборудовании</h2>
+        <p class="mt-4 text-xl text-slate-600">Мы учим работать с современными аппаратами для достижения идеальных результатов</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <% @equipment_photos.each do |photo| %>
+          <% if photo.image.attached? %>
+            <div class="group relative aspect-w-4 aspect-h-3 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+               <%= link_to url_for(photo.image), class: "glightbox" do %>
+                 <%= image_tag photo.image, class: "w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500", alt: photo.alt_text.presence || "Обучение на лазерном аппарате в Липецке", title: photo.alt_text %>
+               <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <% 
-        learning_images = [
-          "photo_2026-01-20_18-01-40.jpg",
-          "photo_5_2026-01-20_17-58-53.jpg", 
-          "photo_6_2026-01-20_17-58-53.jpg"
-        ] 
-      %>
-      <% learning_images.each do |img| %>
-        <div class="group relative aspect-w-4 aspect-h-3 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
-           <%= link_to image_path("learning/#{img}"), class: "glightbox" do %>
-             <%= image_tag "learning/#{img}", class: "w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" %>
-           <% end %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-</section>
+  </section>
+<% end %>
 
 <%# Audience (Info - Slate 50) %>
-<section class="py-16 bg-slate-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Кому подойдет это обучение</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <% ["Новичкам в бьюти", "Действующим мастерам", "Владельцам студий"].each_with_index do |title, idx| %>
-        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-100">
-          <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl font-bold mb-4"><%= idx + 1 %></div>
-          <h3 class="text-xl font-bold text-slate-900 mb-2"><%= title %></h3>
-          <p class="text-slate-600">Идеальный старт или расширение услуг вашего бизнеса.</p>
-        </div>
-      <% end %>
+<% if @audience_items.any? %>
+  <section class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Кому подойдет это обучение</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <% @audience_items.each_with_index do |item, idx| %>
+          <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-100">
+            <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl font-bold mb-4"><%= idx + 1 %></div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2"><%= item.title %></h3>
+            <p class="text-slate-600"><%= item.description %></p>
+          </div>
+        <% end %>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+<% end %>
 
 <%# Certificates (Photo - White) %>
 <section class="py-16 bg-white" data-controller="lightbox">
@@ -126,17 +125,19 @@
             
             <div class="p-8 flex-grow">
               <h3 class="text-2xl font-bold text-slate-900 mb-4"><%= tariff.name %></h3>
-              <div class="prose prose-sm text-slate-600 mb-6">
-                <%= tariff.description %>
-              </div>
+              <% if tariff.description.present? %>
+                <p class="text-sm text-slate-600 mb-6 font-medium">
+                  <%= tariff.description %>
+                </p>
+              <% end %>
               
               <div class="mb-6">
                 <span class="text-4xl font-extrabold text-slate-900" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
                   <meta itemprop="priceCurrency" content="RUB">
                   <meta itemprop="price" content="<%= tariff.price_cents %>">
                   <meta itemprop="availability" content="https://schema.org/InStock">
-                  <% if tariff.price_cents && tariff.price_cents > 0 %>
-                    <%= number_to_currency(tariff.price_cents, unit: "₽", strip_insignificant_zeros: true, format: "%n %u") %>
+                  <% if tariff.price.present? && tariff.price.positive? %>
+                    <%= humanized_money_with_symbol(tariff.price) %>
                   <% else %>
                     По запросу
                   <% end %>
@@ -187,9 +188,12 @@
           </svg>
           Max
         </a>
-      <% if @setting&.telegram.present? %>
-        <a href="https://t.me/<%= @setting.telegram.delete('@') %>" target="_blank" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-blue-500 hover:bg-blue-600 font-medium transition text-white">
-          Telegram
+      <% if @setting&.vk.present? %>
+        <a href="<%= @setting.vk %>" target="_blank" class="inline-flex items-center justify-center px-6 py-3 rounded-full font-medium transition text-white shadow-lg hover:shadow-xl hover:opacity-90" style="background-color: #0077FF;">
+          <svg class="w-6 h-6 mr-2 shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z" />
+          </svg>
+          ВКонтакте
         </a>
       <% end %>
       <% if @setting&.phone.present? %>

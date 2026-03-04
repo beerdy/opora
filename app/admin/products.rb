@@ -1,4 +1,5 @@
 ActiveAdmin.register Product do
+  menu label: "Аппараты (Товары)", priority: 6
   permit_params :name, :model, :price_cents, :short_description, :published, :sort_order, :description, :meta_title, :meta_description, images: []
   
   index do
@@ -6,7 +7,9 @@ ActiveAdmin.register Product do
     id_column
     column :name
     column :model
-    column :price_cents
+    column :price do |product|
+      product.price.format
+    end
     column :published
     column :sort_order
     actions
@@ -22,7 +25,7 @@ ActiveAdmin.register Product do
         f.inputs do
           f.input :name
           f.input :model
-          f.input :price_cents
+          f.input :price, hint: "Price in RUB works best"
           f.input :short_description
           f.input :published
           f.input :sort_order
@@ -82,7 +85,9 @@ ActiveAdmin.register Product do
     attributes_table do
       row :name
       row :model
-      row :price_cents
+      row :price do |product|
+        product.price.format
+      end
       row :short_description
       row :published
       row :sort_order
