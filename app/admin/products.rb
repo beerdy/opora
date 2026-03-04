@@ -110,6 +110,34 @@ ActiveAdmin.register Product do
     end
   end
 
+  action_item :copy, only: :show do
+    link_to "Создать копию", copy_admin_product_path(resource), method: :post, data: { confirm: "Создать точную копию этого аппарата?" }
+  end
+
+  member_action :copy, method: :post do
+    original = Product.find(params[:id])
+    copy = original.dup
+    copy.name = "#{original.name} (Копия)"
+    copy.slug = nil # Force new slug generation
+    copy.published = false
+    
+    if copy.save
+      # Copy ActionText description
+      if original.description.present?
+        copy.update(description: original.description.body)
+      end
+      
+      # Copy ActiveStorage images
+      original.images.each do |image|
+        copy.images.attach(image.blob)
+      end
+      
+      redirect_to edit_admin_product_path(copy), notice: "Аппарат успешно скопирован. Проверьте данные и нажмите Сохранить."
+    else
+      redirect_to admin_product_path(original), alert: "Ошибка при копировании аппарата."
+    end
+  end
+
   member_action :delete_image, method: [:get, :post, :delete] do
     puts ">>> DELETE IMAGE ACTION REACHED"
     puts ">>> Image ID: #{params[:image_id]}"
