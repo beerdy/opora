@@ -9,7 +9,7 @@ ActiveAdmin.register Tariff do
     column :price do |tariff|
       tariff.price.format
     end
-    column :city
+    column "Город", :city, sortable: :city
     column :sort_order
     column :created_at do |tariff|
       tariff.created_at.strftime("%B %d, %Y %H:%M")

@@ -7,7 +7,7 @@ ActiveAdmin.register Product do
     id_column
     column :name
     column :model
-    column :city
+    column "Город", :city, sortable: :city
     column :price do |product|
       product.price.format
     end
