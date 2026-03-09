@@ -66,3 +66,6 @@ Thumbs.db
 .secret_key_base
 
 tmp/
+
+/log/development.log
+/log/production.log
