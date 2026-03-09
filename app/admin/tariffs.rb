@@ -14,7 +14,9 @@ ActiveAdmin.register Tariff do
     column :created_at do |tariff|
       tariff.created_at.strftime("%B %d, %Y %H:%M")
     end
-    actions
+    actions do |tariff|
+      item "Копировать", copy_admin_tariff_path(tariff), method: :post, class: "member_link", data: { confirm: "Копировать тариф?" }
+    end
   end
 
   filter :name
@@ -47,6 +49,23 @@ ActiveAdmin.register Tariff do
       row :features
       row :created_at
       row :updated_at
+    end
+  end
+
+  action_item :copy, only: :show do
+    link_to "Создать копию", copy_admin_tariff_path(resource), method: :post, data: { confirm: "Создать точную копию этого тарифа?" }
+  end
+
+  member_action :copy, method: :post do
+    original = Tariff.find(params[:id])
+    copy = original.dup
+    copy.name = "#{original.name} (Копия)"
+    copy.slug = nil # Force new slug generation
+    
+    if copy.save
+      redirect_to edit_admin_tariff_path(copy), notice: "Тариф успешно скопирован. Проверьте данные и нажмите Сохранить."
+    else
+      redirect_to admin_tariff_path(original), alert: "Ошибка при копировании тарифа."
     end
   end
 end
