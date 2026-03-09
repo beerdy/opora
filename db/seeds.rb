@@ -230,4 +230,29 @@ audience_data.each_with_index do |data, idx|
   puts "  Created/Updated Audience Item ##{idx + 1}: #{data[:title]}"
 end
 
+# 9. Certificates
+puts "📜 Seeding Certificates..."
+certificates_dir = Rails.root.join('db', 'seeds', 'certificates')
+
+if Dir.exist?(certificates_dir)
+  images = Dir.glob(certificates_dir.join('*')).reject { |f| File.directory?(f) }.sort
+  
+  images.each_with_index do |file_path, i|
+    filename = File.basename(file_path)
+    title = "Пример сертификата #{i+1}"
+    slug = title.to_slug.normalize(transliterations: :russian).to_s
+    
+    cert = Certificate.find_or_initialize_by(slug: slug)
+    cert.title = title
+    cert.published = true
+    cert.sort_order = i + 1
+    
+    cert.image.attach(io: File.open(file_path), filename: filename) unless cert.image.attached?
+    cert.save!
+    puts "  Created/Updated Certificate ##{i+1}: #{filename}"
+  end
+else
+  puts "  ⚠️  Certificates directory not found: #{certificates_dir}"
+end
+
 puts "✅ Seeding completed!"

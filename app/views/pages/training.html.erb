@@ -64,23 +64,16 @@
       <p class="mt-4 text-xl text-slate-600">Документы, которые вы получите после успешного прохождения курса</p>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-      <% 
-        cert_images = [
-          "photo_5_2026-01-20_18-02-22.jpg",
-          "photo_6_2026-01-20_18-02-22.jpg",
-          "photo_7_2026-01-20_18-02-22.jpg",
-          "photo_8_2026-01-20_18-02-22.jpg",
-          "photo_9_2026-01-20_18-02-22.jpg"
-        ] 
-      %>
-      <% cert_images.each do |img| %>
-        <div class="group relative rounded-xl p-[2px] bg-gradient-to-br from-teal-300 via-cyan-400 to-teal-500 shadow-lg hover:shadow-teal-500/40 hover:scale-[1.02] transition-all duration-300">
-           <div class="bg-white rounded-[10px] p-2 h-full w-full">
-             <%= link_to image_path("certs/#{img}"), class: "glightbox block w-full h-full" do %>
-               <%= image_tag "certs/#{img}", class: "w-full h-auto rounded-lg object-contain opacity-90 group-hover:opacity-100 transition-opacity" %>
-             <% end %>
-           </div>
-        </div>
+      <% @certificates.each do |cert| %>
+        <% if cert.image.attached? %>
+          <div class="group relative rounded-xl p-[2px] bg-gradient-to-br from-teal-300 via-cyan-400 to-teal-500 shadow-lg hover:shadow-teal-500/40 hover:scale-[1.02] transition-all duration-300">
+             <div class="bg-white rounded-[10px] p-2 h-full w-full">
+               <%= link_to url_for(cert.image), class: "glightbox block w-full h-full" do %>
+                 <%= image_tag cert.image, class: "w-full h-auto rounded-lg object-contain opacity-90 group-hover:opacity-100 transition-opacity", alt: cert.title.presence || "Диплом о прохождении курса лазерной эпиляции" %>
+               <% end %>
+             </div>
+          </div>
+        <% end %>
       <% end %>
     </div>
   </div>
