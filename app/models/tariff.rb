@@ -15,6 +15,10 @@ class Tariff < ApplicationRecord
     ["city", "created_at", "description", "features", "id", "name", "price_cents", "sort_order", "updated_at"]
   end
 
+  def self.ransackable_associations(auth_object = nil)
+    []
+  end
+
   private
 
   def generate_slug
